@@ -1,0 +1,10 @@
+config BR2_PACKAGE_RT_THREAD
+	bool "RT-Thread Smart (K3 AMP companion OS)"
+	depends on BR2_riscv
+	help
+	  RT-Thread Smart running on the K3 small cores (hart0~3) as the
+	  AMP companion OS next to Linux. Produces rtthread.bin, which is
+	  started by OpenSBI's rtthread-domain (next-addr 0x1c0000000).
+
+	  Source is taken from bsp-src/rt-thread through
+	  RT_THREAD_OVERRIDE_SRCDIR in buildroot-ext/local.mk.

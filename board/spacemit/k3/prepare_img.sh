@@ -133,6 +133,7 @@ pack_image_zip() {
         fw_dynamic.itb \
         u-boot.itb \
         esos.itb \
+        rtthread.itb \
         env.bin \
         ec.bin \
         bootfs.img \

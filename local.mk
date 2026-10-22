@@ -38,3 +38,4 @@ MESA3D_OVERRIDE_SRCDIR = $(TOPDIR)/../package-src/mesa
 IMG_GPU_POWERVR_OVERRIDE_SRCDIR = $(TOPDIR)/../package-src/img-gpu-powervr
 GLMARK2_OVERRIDE_SRCDIR = $(TOPDIR)/../package-src/glmark2
 FACTORYTEST_OVERRIDE_SRCDIR = $(TOPDIR)/../package-src/factorytest
+RT_THREAD_OVERRIDE_SRCDIR = $(TOPDIR)/../bsp-src/rt-thread
