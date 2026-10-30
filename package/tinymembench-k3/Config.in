@@ -1,0 +1,17 @@
+config BR2_PACKAGE_TINYMEMBENCH_K3
+	bool "tinymembench"
+	depends on !BR2_MIPS_NABI32 && !BR2_MIPS_NABI64
+	help
+	  Tinymembench is a simple memory benchmark program, which
+	  tries to measure the peak bandwidth of sequential memory
+	  accesses and the latency of random memory accesses.
+	  Bandwidth is measured by running different assembly code for
+	  the aligned memory blocks and attempting different prefetch
+	  strategies.
+
+	  Named tinymembench-k3 so the Kconfig symbol does not collide
+	  with the BR2_PACKAGE_TINYMEMBENCH legacy entry that upstream
+	  Buildroot keeps in Config.in.legacy after dropping the
+	  package.
+
+	  https://github.com/ssvb/tinymembench

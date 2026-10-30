@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Buildroot <buildroot@buildroot.org>
+Date: Thu, 30 Oct 2026 10:34:00 +0800
+Subject: [PATCH] main.c: include sys/ioctl.h for ioctl() declaration
+
+main.c calls ioctl() in mmap_framebuffer() but only includes <fcntl.h>.
+Newer toolchains (glibc 2.28+) no longer pull in <sys/ioctl.h>
+implicitly through <linux/fb.h>, which turns the call into an implicit
+declaration and fails the build with -Werror=implicit-function-declaration.
+
+Fixes:
+  main.c:56:9: error: implicit declaration of function 'ioctl'
+
+Signed-off-by: Buildroot <buildroot@buildroot.org>
+---
+ main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/main.c b/main.c
+index 1111111..2222222 100644
+--- a/main.c
++++ b/main.c
+@@ -31,6 +31,7 @@
+ #ifdef __linux__
+ #include <unistd.h>
+ #include <fcntl.h>
++#include <sys/ioctl.h>
+ #include <linux/fb.h>
+ #include <sys/mman.h>
+ #endif
