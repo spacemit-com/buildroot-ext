@@ -127,8 +127,8 @@ pack_image_zip() {
     cp -f ${DEVICE_DIR}/fastboot.yaml ${IMGS_DIR}/
     cp -f ${DEVICE_DIR}/partition_*.json ${IMGS_DIR}/
     local ec_base_url=${EC_FIRMWARE_BASE_URL:-https://archive.spacemit.com/buildroot/dl/ec}
-    local ec_release=${EC_FIRMWARE_RELEASE:-1.0.0}
-    local ec_archive_sha256=${EC_ARCHIVE_SHA256:-b0427fa62d3ae3287d3914935f10681f10f60a3fc8853895a999874b31aafc83}
+    local ec_release=${EC_FIRMWARE_RELEASE:-1.0.1}
+    local ec_archive_sha256=${EC_ARCHIVE_SHA256:-b9745ec888ff4960fb8038c6f48b778c921d17eb71b1f68ae57ae54f61851b0f}
     local ec_cache=${EC_FIRMWARE_CACHE_DIR:-${IMGS_DIR}/../build/ec-firmware}
     local -a ec_args
 
