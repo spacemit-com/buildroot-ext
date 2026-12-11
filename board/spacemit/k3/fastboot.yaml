@@ -55,7 +55,7 @@ actions: # 刷机操作的定义
       retry: 3
 
   - oem:
-      args: 'ec:flash'
+      args: 'ec:flash:auto'
       skip_fail: true
       timeout:
         minutes: 3
